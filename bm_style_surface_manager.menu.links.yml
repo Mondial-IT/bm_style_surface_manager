@@ -1,0 +1,7 @@
+# bm_style_surface_manager/bm_style_surface_manager.links.menu.yml
+bm_style_surface_manager.rules_overview:
+  title: 'Surface rules'
+  description: 'View resolved surface elevation rules.'
+  route_name: bm_style_surface_manager.rules_overview
+  parent: system.admin_config_ui
+  weight: 90

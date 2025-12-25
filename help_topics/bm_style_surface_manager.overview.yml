@@ -1,0 +1,7 @@
+title: Surface elevation system
+body: >
+  The Surface Manager assigns elevation levels to page elements using
+  design rules instead of CSS selectors.
+
+  Surfaces ensure consistent backgrounds, borders, and shadows
+  across the entire site.

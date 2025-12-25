@@ -1,0 +1,4 @@
+# bm_style_surface_manager/bm_style_surface_manager.permissions.yml
+view surface rules:
+  title: 'View surface rules'
+  description: 'View resolved surface elevation rules (read-only).'

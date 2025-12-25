@@ -1,0 +1,16 @@
+# bm_style_surface_manager/bm_style_surface_manager.routing.yml
+bm_style_surface_manager.rules_overview:
+  path: '/admin/config/user-interface/surface-manager'
+  defaults:
+    _title: 'Surface rules'
+    _form: '\Drupal\bm_style_surface_manager\Form\SurfaceRulesReadonlyForm'
+  requirements:
+    _permission: 'view surface rules'
+
+bm_style_surface_manager.rules_theme:
+  path: '/admin/config/user-interface/surface-manager/theme/{theme}'
+  defaults:
+    _title: 'Surface rules (theme)'
+    _form: '\Drupal\bm_style_surface_manager\Form\SurfaceRulesReadonlyForm'
+  requirements:
+    _permission: 'view surface rules'

@@ -1,0 +1,25 @@
+# bm_style_surface_manager/bm_style_surface_manager.services.yml
+services:
+  bm_style_surface_manager.surface_rules_provider:
+    class: Drupal\bm_style_surface_manager\SurfaceRulesProvider
+    arguments:
+      - '@config.factory'
+      - '@theme.manager'
+      - '@logger.channel.bm_style_surface_manager'
+
+  bm_style_surface_manager.surface_resolver:
+    class: Drupal\bm_style_surface_manager\SurfaceResolver
+    arguments:
+      - '@bm_style_surface_manager.surface_rules_provider'
+      - '@logger.channel.bm_style_surface_manager'
+
+  bm_style_surface_manager.config_rules_validator_subscriber:
+    class: Drupal\bm_style_surface_manager\EventSubscriber\SurfaceRulesConfigValidatorSubscriber
+    arguments:
+      - '@logger.channel.bm_style_surface_manager'
+    tags:
+      - { name: event_subscriber }
+
+  logger.channel.bm_style_surface_manager:
+    parent: logger.channel_base
+    arguments: ['bm_style_surface_manager']

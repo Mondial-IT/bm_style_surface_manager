@@ -1,0 +1,28 @@
+# bm_style_surface_manager/config/schema/bm_style_surface_manager.schema.yml
+bm_style_surface_manager.surface_rules:
+  type: mapping
+  label: 'Surface rules (base)'
+  mapping:
+    version:
+      type: integer
+      label: 'Schema version'
+    defaults:
+      type: mapping
+      label: 'Defaults'
+    overrides:
+      type: mapping
+      label: 'Overrides'
+
+bm_style_surface_manager.surface_rules_override.*:
+  type: mapping
+  label: 'Surface rules (theme override)'
+  mapping:
+    version:
+      type: integer
+      label: 'Schema version'
+    defaults:
+      type: mapping
+      label: 'Defaults'
+    overrides:
+      type: mapping
+      label: 'Overrides'

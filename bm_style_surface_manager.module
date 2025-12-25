@@ -1,0 +1,71 @@
+<?php
+use Drupal\Core\DependencyInjection\ContainerBuilder;
+use Drupal\Core\DependencyInjection\ServiceProviderBase;
+use Twig\TwigFunction;
+use Drupal\Core\Routing\RouteMatchInterface;
+
+
+function bm_style_surface_manager_help(string $route_name, RouteMatchInterface $route_match): string {
+  if ($route_name === 'help.page.bm_style_surface_manager') {
+    return '<p><strong>BM Style Surface Manager</strong> annotates markup with surface elevation metadata
+    based on configuration. It is theme-agnostic and cache-safe.</p>
+    <p>Read-only rules UI: <code>/admin/config/user-interface/surface-manager</code></p>
+    <p>Theme override config name: <code>bm_style_surface_manager.surface_rules_override.THEME_NAME</code></p>';
+  }
+  return '';
+}
+
+function bm_style_surface_manager_twig_extension(): array {
+  return [
+    new TwigFunction('surface', function (string $domain, string $key, ?string $subkey = null, ?string $theme = null) {
+      return \Drupal::service('bm_style_surface_manager.surface_resolver')->resolve($domain, $key, $subkey, $theme);
+    }),
+  ];
+}
+
+function bm_style_surface_manager_container_alter(ContainerBuilder $container): void {
+  $config = \Drupal::config('bm_style_surface_manager.surface_rules');
+  $container->setParameter(
+    'bm_style_surface_manager.surface_rules',
+    $config->getRawData()
+  );
+}
+function bm_style_surface_manager_preprocess_block(array &$variables): void {
+  $id = $variables['plugin_id'];
+
+  if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
+    ->resolve('container', 'block', $id)) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
+function bm_style_surface_manager_preprocess_views_view_row(array &$variables): void {
+  if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
+    ->resolve('container', 'view_row')) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
+function bm_style_surface_manager_preprocess_form_element(array &$variables): void {
+  $type = $variables['element']['#type'];
+
+  if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
+    ->resolve('form', 'element', $type)) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
+function bm_style_surface_manager_preprocess_fieldset(array &$variables): void {
+  if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
+    ->resolve('container', 'fieldset')) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}

@@ -1,0 +1,36 @@
+# bm_style_surface_manager/config/install/bm_style_surface_manager.surface_rules.yml
+version: 1
+
+defaults:
+  page:
+    html: 0
+    body: 0
+
+  layout:
+    region:
+      sidebar: 1
+      content: 1
+      footer: 1
+
+  container:
+    block: 2
+    view: 2
+    view_row: 2
+    fieldset: 2
+
+  form:
+    form: 2
+    element:
+      input: 3
+      select: 3
+      textarea: 3
+      button: 3
+
+  overlay:
+    modal: 4
+    dropdown: 4
+    popover: 4
+
+overrides:
+  block:
+    system_menu_block:main: 1
