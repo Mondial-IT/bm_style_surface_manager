@@ -31,6 +31,11 @@ final class SurfaceResolver {
 
     $domainPath = $this->normalizeDomain($domain);
 
+    // Ignore rules: return null if explicitly ignored.
+    if ($this->isIgnored($rules, $domainPath, $key, $subkey)) {
+      return null;
+    }
+
     if ($subkey !== null) {
       $compound = "{$key}:{$subkey}";
       $v =
@@ -46,6 +51,26 @@ final class SurfaceResolver {
       ?? null;
 
     return $this->normalizeSurface($v);
+  }
+
+  /**
+   * Check if a given domain/key/subkey is flagged to ignore.
+   */
+  private function isIgnored(array $rules, string $domainPath, string $key, ?string $subkey = null): bool {
+    $ignore = $rules['ignore'] ?? [];
+    if (!is_array($ignore)) {
+      return false;
+    }
+    // Check compound first (key:subkey).
+    if ($subkey !== null) {
+      $compound = "{$key}:{$subkey}";
+      $val = $this->getPath($ignore, [$domainPath, $compound])
+        ?? $this->getPath($ignore, [$domainPath, $key, $subkey])
+        ?? null;
+      return (bool) $val;
+    }
+    $val = $this->getPath($ignore, [$domainPath, $key]) ?? null;
+    return (bool) $val;
   }
 
   private function normalizeDomain(string $domain): string {

@@ -1,0 +1,7 @@
+name: BM Style as Surface Manager
+type: module
+description: Interactive and dynamic restyle a theme based on elevations of elements (surfaces).
+core_version_requirement: ^10 || ^11
+package: Blue Marloc
+dependencies:
+  - bm_main

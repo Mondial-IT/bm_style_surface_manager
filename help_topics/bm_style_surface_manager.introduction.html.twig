@@ -1,0 +1,183 @@
+---
+label: 'Introduction'
+related:
+- bm_style_surface_manager.howto
+---
+{#
+/**
+ * @file
+ * Technical whitepaper (Help Topic / documentation page) for BM Style Surface Manager.
+ *
+ * Suggested location:
+ *   bm_style_surface_manager/help_topics/bm-style-surface-manager-technical-guide.html.twig
+ *
+ * This is written for Drupal theme professionals, readable at high-school level.
+ */
+#}
+
+<h1>Engineering Surfaces in Drupal</h1>
+<p>
+  Modern interfaces are built from layers. You can feel it when a card “sits” above a page background, when an input looks touchable,
+  or when a menu clearly floats above everything else. For years, Drupal theming achieved this effect by styling components directly:
+  a background here, a border there, a shadow somewhere else. It worked—until projects became bigger, designs changed faster, and dark mode
+  stopped being optional.
+</p>
+
+<p>
+  This technical guide explains how <strong>BM Style Surface Manager</strong> helps Drupal teams move from styling-by-appearance to styling-by-meaning.
+  It introduces surface elevation as a stable, system-wide concept. Instead of chasing selectors and markup changes, you assign a small set of
+  surface levels to semantic parts of the page, and let themes render those levels consistently.
+</p>
+
+<hr>
+
+<h2>How Drupal theming used to work</h2>
+<p>
+  Traditional Drupal theming often starts with a practical question: “How do I make this block look like a card?” The answer is usually a mix of
+  Twig markup, preprocess logic, and CSS selectors. A block might be white with a subtle shadow today, a different shade tomorrow, and the sidebar
+  might need a slightly different treatment. Over time, these decisions spread across many files and become difficult to reason about.
+</p>
+
+<p>
+  The biggest challenge is that the old approach tends to tie visual intent to markup shape. If you style elements based on nesting or specific
+  selectors, a refactor can change the DOM and quietly change the design. You can end up in a situation where the theme is “correct” only as long
+  as the HTML stays exactly the same.
+</p>
+
+<hr>
+
+<h2>Why surfaces are the missing abstraction</h2>
+<p>
+  A modern design system thinks in <em>planes</em>: a page canvas, structural sections, content containers, interactive controls, and overlays.
+  This is more durable than thinking in components, because the meaning of “this is interactive” or “this floats above content” doesn’t change
+  when the markup changes.
+</p>
+
+<p>
+  This is where surface management comes in. Instead of hard-coding colors and shadows on every component, you use a small surface scale, typically
+  <strong>0–4</strong>, where each value represents a consistent level of depth. When depth is expressed as a number, it becomes a shared language.
+  Designers and developers can talk about “surface-2 containers” without arguing about exact hex colors.
+</p>
+
+<hr>
+
+<h2>The core idea of BM Style Surface Manager</h2>
+<p>
+  BM Style Surface Manager takes a strong position: <strong>surface assignment is a design decision, not a runtime decision</strong>.
+  That means the module does not inspect the DOM, does not guess intent, and does not compute elevation on the fly. Instead, it resolves surfaces
+  deterministically from configuration and annotates markup with a clear signal:
+</p>
+
+<p>
+  <code>class="surface"</code> and <code>data-surface="X"</code>.
+</p>
+
+<p>
+  The theme then decides how each surface looks. This separation is intentional. The module decides <em>where</em> surfaces apply; the theme decides
+  <em>how</em> they look. As a result, multiple themes can share the same surface logic while still looking very different.
+</p>
+
+<hr>
+
+<h2>Surfaces are configuration, not state</h2>
+<p>
+  One of the most important design choices is that surface rules live in configuration. Configuration is portable, reviewable, and versioned.
+  It can be managed by design tooling, code review, and CI pipelines. It can move cleanly between environments. It can be rolled back.
+  Most importantly, it remains deterministic: the same inputs produce the same output.
+</p>
+
+<p>
+  This module intentionally avoids storing per-page decisions or user-driven tweaks. If a system allows ad-hoc “fixes” in production,
+  those fixes usually grow into long-term complexity. By keeping surfaces as configuration, the module protects design intent from turning into
+  a collection of one-off patches.
+</p>
+
+<hr>
+
+<h2>Semantic identity beats markup shape</h2>
+<p>
+  In a resilient Drupal build, surfaces should follow what something <em>is</em>, not where it happens to appear. A region is still a region even if
+  Layout Builder rearranges it. A block is still a block even if its internal markup changes. A form element is still interactive regardless of its
+  surrounding wrappers.
+</p>
+
+<p>
+  BM Style Surface Manager resolves surface values using semantic identifiers and controlled rule maps. This avoids brittle selectors and makes refactors
+  safer. It also encourages consistency: the same type of element behaves the same way across pages, which helps users learn the interface faster.
+</p>
+
+<hr>
+
+<h2>Rule layering: base rules and theme overrides</h2>
+<p>
+  Real sites sometimes need controlled exceptions. A theme might want a sidebar to sit at a different elevation, or a specific navigation block to
+  behave like a structural element instead of a content card. The module supports this with a simple, auditable layering model.
+</p>
+
+<p>
+  First there are <strong>base rules</strong>, which represent global design intent and are usually generated by a design authority.
+  Then there are <strong>theme override rules</strong>, stored under a theme-specific configuration key. Overrides are deep-merged into the base rules,
+  so a theme only declares what it needs to change. This keeps deviations intentional and localized.
+</p>
+
+<hr>
+
+<h2>Validation: fail early, fail loudly</h2>
+<p>
+  A surface system is only useful if it stays trustworthy. If rules silently accept invalid values, you eventually end up debugging visual bugs that
+  “should never happen.” To prevent that, BM Style Surface Manager validates rule configuration on save. Surface values must be integers in the range
+  <strong>0–4</strong>, and the rules must conform to expected structure.
+</p>
+
+<p>
+  When validation fails, configuration cannot be saved or imported. This behavior is deliberate. It protects production environments and makes CI
+  pipelines reliable. It also makes problems visible at the correct time: before they become user-facing.
+</p>
+
+<hr>
+
+<h2>Cache safety and performance</h2>
+<p>
+  Because surface resolution is a simple lookup, it plays well with Drupal caching. The module is designed to be boring at runtime:
+  it reads configuration, resolves integers, and annotates markup. There is no DOM analysis and no expensive per-request computation.
+</p>
+
+<p>
+  This means it can work safely with page cache, Dynamic Page Cache, BigPipe, and reverse proxies. You get consistent surface behavior without trading
+  away performance.
+</p>
+
+<hr>
+
+<h2>Adoption: transitioning without breaking everything</h2>
+<p>
+  A practical system is one you can adopt gradually. You can start by applying surfaces to the page canvas and regions, then extend to blocks and
+  forms. As your theme’s CSS becomes surface-aware, you can remove old styling that hard-coded backgrounds and shadows. The module does not require
+  a “big rewrite” to provide value.
+</p>
+
+<p>
+  The key is to think in intent. When you decide that blocks are surface-2 and inputs are surface-3, your interface becomes predictable.
+  When those meanings are expressed in configuration, your design decisions become durable.
+</p>
+
+<hr>
+
+<h2>The guiding principle</h2>
+<p>
+  Drupal is excellent at telling you what something is: a region, a block, a form element, a view row. Design systems are excellent at deciding what
+  that means in the interface: canvas, container, interactive, overlay. Themes are excellent at making those meanings look beautiful.
+</p>
+
+<p>
+  BM Style Surface Manager exists to keep these responsibilities separated. When you do that, theming becomes less about chasing selectors and more
+  about building a system that scales.
+</p>
+
+<h2>At a glance</h2>
+<ul>
+  <li>Fixed surface scale: page/html/body=0; regions/header=0, content/sidebar=1, footer=0; blocks=1; views/view_rows=2; fieldsets=2; form=1; form elements (input/select/textarea/button)=4; overlays=4.</li>
+  <li>Ignore support: header blocks/regions are ignored by default; rules can declare <code>ignore</code>.</li>
+  <li>Demo: <code>/admin/config/user-interface/surface-manager/demo</code> shows surfaces and live color tweaks.</li>
+  <li>Rules UI: <code>/admin/config/user-interface/surface-manager</code> with read-only view and reload-from-config button.</li>
+</ul>

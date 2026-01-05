@@ -6,17 +6,19 @@ declare(strict_types=1);
 namespace Drupal\bm_style_surface_manager;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
-use Drupal\Core\Extension\ThemeManagerInterface;
+use Drupal\Core\Theme\ThemeManagerInterface;
 use Psr\Log\LoggerInterface;
 
 final class SurfaceRulesProvider {
 
-  private ConfigFactoryInterface $configFactory;
-  private ThemeManagerInterface $themeManager;
-  private LoggerInterface $logger;
+
 
   /** @var array<string, array> */
   private array $cache = [];
+
+  private ConfigFactoryInterface $configFactory;
+  private ThemeManagerInterface $themeManager;
+  private LoggerInterface $logger;
 
   public function __construct(
     ConfigFactoryInterface $configFactory,
@@ -29,7 +31,58 @@ final class SurfaceRulesProvider {
   }
 
   public function getBaseRules(): array {
-    return $this->configFactory->get('bm_style_surface_manager.surface_rules')->getRawData() ?? [];
+    $raw = $this->configFactory->get('bm_style_surface_manager.surface_rules')->getRawData() ?? [];
+    if (empty($raw)) {
+      // Fallback defaults when config is absent (e.g., module installed without importing config).
+      $raw = [
+        'version' => 1,
+        'defaults' => [
+          'page' => [
+            'html' => 0,
+            'body' => 0,
+          ],
+          'container' => [
+            'region' => [
+              'header' => 0,
+              'content' => 1,
+              'sidebar' => 1,
+              'footer' => 0,
+            ],
+            'block' => 1,
+            'view' => 2,
+            'view_row' => 2,
+            'fieldset' => 2,
+          ],
+          'form' => [
+            'form' => 1,
+            'element' => [
+              'fieldset' => 2,
+              'input' => 4,
+              'select' => 4,
+              'textarea' => 4,
+              'button' => 4,
+            ],
+          ],
+          'overlay' => [
+            'modal' => 4,
+            'dropdown' => 4,
+            'popover' => 4,
+          ],
+        ],
+        'ignore' => [
+          'container' => [
+            'block' => [
+              'header' => true,
+            ],
+            'region' => [
+              'header' => true,
+            ],
+          ],
+        ],
+      ];
+      $this->logger->warning('bm_style_surface_manager.surface_rules config is missing; using fallback defaults.');
+    }
+    return $raw;
   }
 
   public function getThemeOverrideRules(string $themeName): array {
@@ -65,7 +118,7 @@ final class SurfaceRulesProvider {
 
     $out = $base;
 
-    foreach (['defaults', 'overrides'] as $top) {
+    foreach (['defaults', 'overrides', 'ignore'] as $top) {
       $out[$top] ??= [];
       if (!isset($override[$top]) || !is_array($override[$top])) {
         continue;

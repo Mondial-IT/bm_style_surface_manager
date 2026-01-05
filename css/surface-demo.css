@@ -1,0 +1,17 @@
+.bm-style-surface-manager-demo .bm-demo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.bm-style-surface-manager-demo .bm-demo-note {
+  font-size: 0.9em;
+  color: #555;
+}
+
+.bm-style-surface-manager-demo .bm-demo-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}

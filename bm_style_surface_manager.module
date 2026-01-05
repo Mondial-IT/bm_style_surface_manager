@@ -1,16 +1,38 @@
 <?php
 use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\DependencyInjection\ServiceProviderBase;
+use Drupal\Core\Link;
+use Drupal\Core\Url;
 use Twig\TwigFunction;
 use Drupal\Core\Routing\RouteMatchInterface;
 
+function bm_style_surface_manager_page_attachments(array &$attachments): void
+{
+  $attachments['#attached']['library'][] = 'bm_style_surface_manager/surface-based-color-scheme';
+}
 
 function bm_style_surface_manager_help(string $route_name, RouteMatchInterface $route_match): string {
   if ($route_name === 'help.page.bm_style_surface_manager') {
-    return '<p><strong>BM Style Surface Manager</strong> annotates markup with surface elevation metadata
-    based on configuration. It is theme-agnostic and cache-safe.</p>
-    <p>Read-only rules UI: <code>/admin/config/user-interface/surface-manager</code></p>
-    <p>Theme override config name: <code>bm_style_surface_manager.surface_rules_override.THEME_NAME</code></p>';
+    $moduleName = 'bm_style_surface_manager';
+    return '
+      <p><strong>BM Style Surface Manager</strong> annotates markup with surface elevation metadata based on configuration. It is theme-agnostic and cache-safe.</p>
+      <ul>
+        <li>Help topics: Introduction and How-to under the module help.</li>
+        <li>Surface rules menu links: Configuration → User Interface → Surface rules</li>
+        <li>Surface rules menu links: Blue Marloc → Development → Reports → Surface rules</li>
+        <li>Surface demo: <code>/admin/config/user-interface/surface-manager/demo</code></li>
+        <li>Theme override config: <code>bm_style_surface_manager.surface_rules_override.THEME_NAME</code></li>
+        </ul>
+        <h2>Further information:</h2>
+        <ul>
+        <li><a href="/admin/help/topic/'.$moduleName.'.introduction">Introduction to using surface elevations</a></li>
+        <li><a href="/admin/help/topic/'.$moduleName.'.howto">How to define surface styles</a></li>
+        <li><a href="/admin/config/user-interface/surface-manager">Theme style general definitions</a></li>
+        <li><a href="/admin/config/user-interface/surface-manager/ziston">Ziston Theme specific definitions</a></li>
+        <li><a href="/admin/config/user-interface/surface-manager/claro">Claro Theme specific definitions</a></li>
+        <li><a href="/admin/config/user-interface/surface-manager/notech">Notech Theme specific definitions</a></li>
+      </ul>';
+
   }
   return '';
 }
@@ -30,6 +52,7 @@ function bm_style_surface_manager_container_alter(ContainerBuilder $container): 
     $config->getRawData()
   );
 }
+
 function bm_style_surface_manager_preprocess_block(array &$variables): void {
   $id = $variables['plugin_id'];
 
@@ -61,7 +84,29 @@ function bm_style_surface_manager_preprocess_form_element(array &$variables): vo
   }
 }
 
+function bm_style_surface_manager_preprocess_form(array &$variables): void {
+  $type = $variables['element']['#type'];
+  $surface = \Drupal::service('bm_style_surface_manager.surface_resolver');
+  if ($surface->resolve('form', 'element', $type)) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
 function bm_style_surface_manager_preprocess_fieldset(array &$variables): void {
+  if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
+    ->resolve('container', 'fieldset')) {
+
+    $variables['attributes']['class'][] = 'surface';
+    $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
+/**
+ * Add surface attributes to details (fieldset render) when resolved.
+ */
+function bm_style_surface_manager_preprocess_details(array &$variables): void {
   if ($surface = \Drupal::service('bm_style_surface_manager.surface_resolver')
     ->resolve('container', 'fieldset')) {
 

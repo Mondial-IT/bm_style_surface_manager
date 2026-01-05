@@ -1,0 +1,10 @@
+bm_style_surface_manager.introduction:
+  class: 'Drupal\help\HelpTopicTwig'
+  title: 'Styles as Surface: Howto'
+  label: 'BM Styling with surfaces'
+  category: 'Content authoring'
+  weight: 1
+  top_level: true
+  related:
+    - bm_style_surface_manager.howto
+    - bm_style_surface_manager.introduction

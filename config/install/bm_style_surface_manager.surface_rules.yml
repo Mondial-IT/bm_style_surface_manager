@@ -6,25 +6,27 @@ defaults:
     html: 0
     body: 0
 
-  layout:
-    region:
-      sidebar: 1
-      content: 1
-      footer: 1
-
   container:
-    block: 2
+    region:
+      header: 0
+      content: 1
+      sidebar: 1
+      footer: 0
+    block: 1
     view: 2
     view_row: 2
     fieldset: 2
+    details: 2
 
   form:
-    form: 2
+    form: 1
     element:
-      input: 3
-      select: 3
-      textarea: 3
-      button: 3
+      fieldset: 2
+      details: 2
+      input: 4
+      select: 4
+      textarea: 4
+      button: 4
 
   overlay:
     modal: 4
@@ -34,3 +36,10 @@ defaults:
 overrides:
   block:
     system_menu_block:main: 1
+
+ignore:
+  container:
+    block:
+      header: true
+    region:
+      header: true

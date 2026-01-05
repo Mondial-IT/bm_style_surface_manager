@@ -23,6 +23,7 @@ No runtime decisions are made.
 1. Explicit overrides
 2. Domain defaults
 3. No surface (null)
+4. Ignore rules (skip applying)
 
 ## Stability guarantees
 
@@ -43,6 +44,18 @@ No runtime decisions are made.
 New domains may be added by Codex without modifying themes.
 
 Schema versioning allows future evolution without breakage.
+
+## Current defaults (top-down scale)
+
+- page html/body: 0
+- regions: header 0 (ignored), content/sidebar 1, footer 0
+- blocks: 1
+- views/view rows: 2
+- fieldsets: 2
+- form wrapper: 1
+- form elements (input/select/textarea/button): 4
+- overlays: 4
+- ignore: header block/region
 
 # GitHub Wiki page: Theme overrides & validation
 

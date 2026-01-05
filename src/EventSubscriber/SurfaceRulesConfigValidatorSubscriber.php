@@ -16,7 +16,7 @@ final class SurfaceRulesConfigValidatorSubscriber implements EventSubscriberInte
   private LoggerInterface $logger;
 
   /** @var string[] */
-  private array $allowedTop = ['version', 'defaults', 'overrides'];
+  private array $allowedTop = ['version', 'defaults', 'overrides', 'ignore'];
 
   public function __construct(LoggerInterface $logger) {
     $this->logger = $logger;
@@ -58,7 +58,7 @@ final class SurfaceRulesConfigValidatorSubscriber implements EventSubscriberInte
       $errors[] = 'Missing or invalid "version" (integer required)';
     }
 
-    foreach (['defaults', 'overrides'] as $k) {
+    foreach (['defaults', 'overrides', 'ignore'] as $k) {
       if (isset($rules[$k]) && !is_array($rules[$k])) {
         $errors[] = "\"$k\" must be a mapping";
       }

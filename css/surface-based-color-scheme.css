@@ -1,0 +1,172 @@
+/* =========================================================
+   DESIGN TOKENS (CSS + JSON aligned)
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+
+  --surface-0: hsl(220 15% 96%);
+  --surface-1: hsl(220 15% 98%);
+  --surface-2: hsl(0 0% 100%);
+  --surface-3: hsl(0 0% 100%);
+  --surface-4: hsl(220 20% 99%);
+
+  --surface-border-0: hsl(220 10% 85%);
+  --surface-border-1: hsl(220 10% 88%);
+  --surface-border-2: hsl(220 10% 90%);
+  --surface-border-3: hsl(220 10% 92%);
+  --surface-border-4: hsl(220 10% 94%);
+
+  --surface-shadow-0: none;
+  --surface-shadow-1: 0 1px 2px hsl(220 20% 20% / 0.06);
+  --surface-shadow-2:
+    0 2px 6px hsl(220 20% 20% / 0.08),
+    0 1px 2px hsl(220 20% 20% / 0.04);
+  --surface-shadow-3:
+    0 4px 14px hsl(220 20% 20% / 0.12),
+    0 2px 4px hsl(220 20% 20% / 0.06);
+  --surface-shadow-4:
+    0 8px 28px hsl(220 20% 20% / 0.14),
+    0 4px 8px hsl(220 20% 20% / 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --surface-0: hsl(220 15% 10%);
+    --surface-1: hsl(220 15% 13%);
+    --surface-2: hsl(220 15% 16%);
+    --surface-3: hsl(220 15% 18%);
+    --surface-4: hsl(220 15% 20%);
+
+    --surface-border-0: hsl(220 10% 22%);
+    --surface-border-1: hsl(220 10% 26%);
+    --surface-border-2: hsl(220 10% 30%);
+    --surface-border-3: hsl(220 10% 34%);
+    --surface-border-4: hsl(220 10% 38%);
+
+    --surface-shadow-0: none;
+    --surface-shadow-1: 0 1px 2px hsl(0 0% 0% / 0.45);
+    --surface-shadow-2:
+      0 2px 8px hsl(0 0% 0% / 0.55),
+      0 1px 2px hsl(0 0% 0% / 0.35);
+    --surface-shadow-3:
+      0 6px 22px hsl(0 0% 0% / 0.6),
+      0 2px 6px hsl(0 0% 0% / 0.4);
+    --surface-shadow-4:
+      0 12px 36px hsl(0 0% 0% / 0.7),
+      0 4px 10px hsl(0 0% 0% / 0.5);
+  }
+}
+
+/* =========================================================
+   SURFACE ENGINE
+   ========================================================= */
+
+html,
+body,
+.fieldset,
+.form-wrapper,
+.block,
+.views-element-container,
+input,
+select,
+textarea,
+.button{
+  &.surface {
+    background-color: var(--_surface-bg);
+    border: 1px solid var(--_surface-border);
+    box-shadow: var(--_surface-shadow);
+    border-radius: var(--radius-md);
+    transition:
+      box-shadow var(--motion-base) ease,
+      background-color var(--motion-base) ease,
+      border-color var(--motion-base) ease,
+      transform var(--motion-fast) ease;
+  }
+}
+
+.surface[data-surface="0"] {
+  --_surface-bg: var(--surface-0);
+  --_surface-border: var(--surface-border-0);
+  --_surface-shadow: var(--surface-shadow-0);
+}
+
+.surface[data-surface="1"] {
+  --_surface-bg: var(--surface-1);
+  --_surface-border: var(--surface-border-1);
+  --_surface-shadow: var(--surface-shadow-1);
+}
+
+.surface[data-surface="2"] {
+  --_surface-bg: var(--surface-2);
+  --_surface-border: var(--surface-border-2);
+  --_surface-shadow: var(--surface-shadow-2);
+}
+
+.surface[data-surface="3"] {
+  --_surface-bg: var(--surface-3);
+  --_surface-border: var(--surface-border-3);
+  --_surface-shadow: var(--surface-shadow-3);
+}
+
+.surface[data-surface="4"] {
+  --_surface-bg: var(--surface-4);
+  --_surface-border: var(--surface-border-4);
+  --_surface-shadow: var(--surface-shadow-4);
+}
+
+/* =========================================================
+   HOVER / FOCUS ELEVATION
+   ========================================================= */
+
+.surface[data-elevate="hover"]:hover {
+  --_surface-shadow: var(--surface-shadow-3);
+  transform: translateY(-1px);
+}
+
+.surface[data-elevate="focus"]:focus-within {
+  --_surface-shadow: var(--surface-shadow-4);
+}
+
+/* =========================================================
+   DRUPAL THEME MAPPING
+   ========================================================= */
+
+html,
+body {
+  background-color: var(--surface-0);
+}
+
+.fieldset.surface,
+details.surface,
+form.surface,
+.form-wrapper.surface {
+  background-color: var(--_surface-bg, var(--surface-1));
+  border-color: var(--_surface-border, var(--surface-border-1));
+  box-shadow: var(--_surface-shadow, var(--surface-shadow-1));
+}
+
+.block.surface,
+.views-element-container.surface {
+  background-color: var(--_surface-bg, var(--surface-2));
+  border-color: var(--_surface-border, var(--surface-border-2));
+  box-shadow: var(--_surface-shadow, var(--surface-shadow-2));
+}
+
+input.surface,
+select.surface,
+textarea.surface,
+.button.surface {
+  background-color: var(--_surface-bg, var(--surface-3));
+  border-color: var(--_surface-border, var(--surface-border-3));
+  box-shadow: var(--_surface-shadow, var(--surface-shadow-3));
+}

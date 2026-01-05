@@ -1,0 +1,14 @@
+# coloring of elements as surface heights by adding to elements `.surface[data-surface="0"]`
+surface-based-color-scheme:
+  css:
+    theme:
+      css/surface-based-color-scheme.css: {}
+
+demo:
+  css:
+    theme:
+      css/surface-demo.css: {}
+  dependencies:
+    - core/drupal
+  js:
+    js/surface-demo.js: { attributes: { defer: true } }

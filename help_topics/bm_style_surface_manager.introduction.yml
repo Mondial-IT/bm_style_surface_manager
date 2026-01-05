@@ -1,0 +1,13 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - bm_style_surface_manager
+id: bm_style_surface_manager.introduction
+label: 'Surface style manager introduction'
+description: 'Introduction to the surface style manager.'
+tags:
+  - admin
+template: bm_style_surface_manager.introduction
+related:
+  - bm_style_surface_manager.demo

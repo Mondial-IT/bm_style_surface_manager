@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - bm_style_surface_manager
+id: bm_style_surface_manager.howto
+label: 'Using surface-based theming'
+description: 'How to operate and understand surface-based theming with BM Style Surface Manager.'
+tags:
+  - admin
+template: bm_style_surface_manager.howto

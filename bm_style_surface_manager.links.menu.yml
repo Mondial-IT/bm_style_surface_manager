@@ -1,0 +1,34 @@
+bm_style_surface_manager.rules_overview:
+  title: 'Surface rules'
+  description: 'View resolved surface elevation rules.'
+  route_name: bm_style_surface_manager.rules_overview
+  parent: system.admin_config_ui
+  weight: 90
+
+bm_style_surface_manager.rules_overview_dev:
+  title: 'Surface rules'
+  description: 'View resolved surface elevation rules.'
+  route_name: bm_style_surface_manager.rules_overview
+  parent: bm_main.bluemarloc_developer
+  weight: 90
+
+bm_style_surface_manager.demo:
+  title: 'Surface demo'
+  description: 'Inspect surface attributes on common form elements.'
+  route_name: bm_style_surface_manager.demo
+  parent: system.admin_config_ui
+  weight: 95
+
+bm_style_surface_manager.bm_demo:
+  title: 'Surface demo'
+  description: 'Inspect surface attributes on common form elements.'
+  route_name: bm_style_surface_manager.demo
+  parent: bm_main.bluemarloc_enhancements
+  weight: 95
+
+bm_style_surface_manager.demo_dev:
+  title: 'Surface demo'
+  description: 'Inspect surface attributes on common form elements.'
+  route_name: bm_style_surface_manager.demo
+  parent: bm_main.bluemarloc_developer
+  weight: 95
