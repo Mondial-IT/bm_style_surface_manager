@@ -1,0 +1,25 @@
+{
+    "name": "mondial-it/bm_style_surface_manager",
+    "description": "Transform markup into styles based on elevation surface. Darker for less prominent, lighter for most prominent",
+    "type": "drupal-custom-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Blue Marloc",
+            "email": "info@bluemarloc.com"
+        }
+    ],
+    "require": {
+        "drupal/core": "^10.2 || ^11"
+    },
+    "autoload": {
+        "psr-4": {
+            "Drupal\\bm_style_surface_manager\\": "src/"
+        }
+    },
+    "extra": {
+        "drupal": {
+            "package": "Blue Marloc"
+        }
+    }
+}
