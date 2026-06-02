@@ -5,6 +5,7 @@ use Drupal\Core\Link;
 use Drupal\Core\Url;
 use Twig\TwigFunction;
 use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\Core\Render\Element;
 
 function bm_style_surface_manager_page_attachments(array &$attachments): void
 {
@@ -112,5 +113,28 @@ function bm_style_surface_manager_preprocess_details(array &$variables): void {
 
     $variables['attributes']['class'][] = 'surface';
     $variables['attributes']['data-surface'] = $surface;
+  }
+}
+
+/**
+ * Implements hook_preprocess_html().
+ *
+ * Tag the page shell with base surface 0 so theme switching and surface tokens
+ * apply consistently to the root containers.
+ */
+function bm_style_surface_manager_preprocess_html(array &$variables): void {
+  $variables['attributes']['class'][] = 'surface';
+  $variables['attributes']['data-surface'] = '0';
+}
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Ensure the main page wrapper inherits base surface 0.
+ */
+function bm_style_surface_manager_preprocess_page(array &$variables): void {
+  if (isset($variables['page']['#attributes'])) {
+    $variables['page']['#attributes']['class'][] = 'surface';
+    $variables['page']['#attributes']['data-surface'] = '0';
   }
 }
